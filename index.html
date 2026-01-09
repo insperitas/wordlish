@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wordlish</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Wordlish</h1>
+    <div id="daily-indicator" class="indicator" aria-hidden="false"></div>
+    <div id="board" aria-live="polite"></div>
+    <div id="keyboard" aria-hidden="false"></div>
+    <div id="controls">
+      <input id="guess-input" maxlength="5" placeholder="enter 5-letter word" />
+      <button id="guess-btn">Guess</button>
+      <button id="new-btn">New Game</button>
+      <button id="share-btn">Share</button>
+    </div>
+    <div id="message"></div>
+    <div id="share-output" aria-live="polite"></div>
+    <p class="hint">Hints: press Enter to submit. Letters are case-insensitive.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

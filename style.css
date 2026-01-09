@@ -1,0 +1,51 @@
+* { box-sizing: border-box; font-family: system-ui, Arial, sans-serif; }
+body { display:flex; min-height:100vh; align-items:center; justify-content:center; background:#f7f7f8; margin:0; }
+main { width:100%; max-width:360px; padding:16px; background:white; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+h1 { margin:0 0 12px 0; font-size:20px; text-align:center; }
+#board { display:grid; gap:6px; margin:10px 0 14px 0; }
+.row { display:flex; gap:6px; }
+.cell { width:56px; height:56px; display:flex; align-items:center; justify-content:center; border:2px solid #d0d0d0; border-radius:6px; font-weight:700; font-size:20px; text-transform:uppercase; background:white; }
+.cell.correct { background:#6aaa64; color:white; border-color:#6aaa64; }
+.cell.present { background:#c9b458; color:white; border-color:#c9b458; }
+.cell.absent { background:#787c7e; color:white; border-color:#787c7e; }
+#controls { display:flex; gap:8px; justify-content:center; margin-bottom:8px; }
+#guess-input { padding:10px; font-size:16px; width:170px; }
+button { padding:10px 12px; font-size:14px; cursor:pointer; }
+#message { min-height:20px; text-align:center; margin-bottom:6px; }
+.hint { font-size:12px; color:#666; text-align:center; margin:0; }
+
+#share-btn { background:#2b6cb0; color:white; border:none; border-radius:6px; }
+#share-output { margin-top:8px; font-size:14px; color:#222; white-space:pre; text-align:center; word-break:break-word; }
+#share-output.copied { color:green; }
+
+/* Daily indicator */
+.indicator { font-size:13px; color:#444; text-align:center; margin:6px 0 4px 0; }
+
+/* Keyboard styles */
+.keyboard-wrapper { width:100%; box-sizing:border-box; margin:12px 0 6px 0; }
+#keyboard { display:flex; flex-direction:column; gap:8px; width:100%; }
+.key-row { display:flex; gap:6px; width:100%; }
+.key { display:inline-flex; align-items:center; justify-content:center; background:#ededee; border-radius:6px; padding:8px 6px; min-width:22px; height:40px; font-weight:700; font-size:13px; text-transform:uppercase; cursor:pointer; user-select:none; border:1px solid #d0d0d0; box-sizing:border-box; flex:1 1 0; }
+.key.wide { min-width:48px; padding:8px 10px; flex:1.5 1 0; }
+.key.correct { background:#6aaa64; color:white; border-color:#6aaa64; }
+.key.present { background:#f3c237; color:#000; border-color:#f3c237; }
+.key.absent { background:#787c7e; color:white; border-color:#787c7e; }
+.key:active { transform:translateY(1px); }
+
+@media (max-width:360px) {
+	.cell { width:48px; height:48px; font-size:18px; }
+	.key { min-width:24px; height:36px; font-size:12px; padding:6px 6px; }
+	.key.wide { min-width:48px; }
+}
+
+/* Mobile adjustments for phone play */
+@media (max-width:480px) {
+	#controls { flex-direction: column; gap:8px; align-items:stretch; }
+	#guess-input { width:100%; }
+	button { width:100%; }
+	#keyboard { gap:6px; }
+	.key-row { gap:6px; }
+	.key { padding:12px 6px; height:46px; font-size:15px; min-width:0; }
+	.key.wide { padding:12px 10px; }
+	main { padding:12px; }
+}
